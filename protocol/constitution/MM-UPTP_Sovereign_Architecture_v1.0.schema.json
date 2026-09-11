@@ -1,0 +1,142 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "MM-UPTP_Sovereign_Architecture",
+  "description": "Multi-Model Unified Provenance & Traceability Protocol (v1.0) - Sovereign Operator System Schema",
+  "type": "object",
+  "properties": {
+    "constitutional_invariants": {
+      "type": "object",
+      "properties": {
+        "root_hash": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$",
+          "description": "SHA-256 hash verifying the integrity of the sovereign invariants"
+        },
+        "map_code_to_law": {
+          "type": "object",
+          "properties": {
+            "statute_priority": {
+              "type": "boolean",
+              "default": true,
+              "description": "Code execution is strictly subordinate to human-defined invariant law"
+            },
+            "immutable_provenance": {
+              "type": "boolean",
+              "default": true,
+              "description": "Prevents automated flattening or destruction of P0-P4 provenance metadata"
+            }
+          },
+          "required": ["statute_priority", "immutable_provenance"]
+        },
+        "golden_ratio_scaling": {
+          "type": "object",
+          "properties": {
+            "phi_constant": {
+              "type": "number",
+              "const": 1.6180339887,
+              "description": "Structural proportionality metric across micro, meso, and macro scales"
+            },
+            "scaling_tiers": {
+              "type": "object",
+              "properties": {
+                "micro": { "type": "string", "const": "Atomic Records & Raw Timestamps" },
+                "meso": { "type": "string", "const": "Conversations, Latencies & Provenance Chains" },
+                "macro": { "type": "string", "const": "Cross-Platform Unified Ledger" },
+                "whole": { "type": "integer", "const": 1 }
+              },
+              "required": ["micro", "meso", "macro", "whole"]
+            }
+          },
+          "required": ["phi_constant", "scaling_tiers"]
+        },
+        "rhythm_clock": {
+          "type": "object",
+          "properties": {
+            "base_interval_unit": { "type": "string", "default": "UTC_SECONDS" },
+            "scaling_formula": { "type": "string", "default": "Delta_T_n = Delta_T_0 * phi^n" }
+          },
+          "required": ["base_interval_unit", "scaling_formula"]
+        }
+      },
+      "required": ["root_hash", "map_code_to_law", "golden_ratio_scaling", "rhythm_clock"]
+    },
+    "sovereign_operator": {
+      "type": "object",
+      "properties": {
+        "identity_id": {
+          "type": "string",
+          "default": "King_of_Digital_Realm",
+          "description": "The human operating as the central decision-maker and routing node"
+        },
+        "encode_human_law": {
+          "type": "object",
+          "properties": {
+            "precedence_rule": {
+              "type": "string",
+              "default": "Human directives override machine-generated optimization or clustering"
+            },
+            "override_detection_action": {
+              "type": "string",
+              "default": "FLAG_DIRECTION_CONFIDENCE"
+            }
+          },
+          "required": ["precedence_rule", "override_detection_action"]
+        },
+        "bound_routing_node": {
+          "type": "object",
+          "properties": {
+            "human_mediated_transport": {
+              "type": "boolean",
+              "default": true,
+              "description": "Cross-model transport is bound strictly to human extraction and insertion"
+            },
+            "default_transfer_class": {
+              "type": "string",
+              "const": "P1_Explicit_Human_Transfer"
+            }
+          },
+          "required": ["human_mediated_transport", "default_transfer_class"]
+        }
+      },
+      "required": ["identity_id", "encode_human_law", "bound_routing_node"]
+    },
+    "ledger_tables": {
+      "type": "object",
+      "properties": {
+        "TRANSCRIPT_RECORD": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "record_id": { "type": "string" },
+              "timestamp_utc": { "type": "string", "format": "date-time" },
+              "source_platform": { "type": "string", "enum": ["Copilot", "Grok", "GoogleMyActivity", "ChatGPT", "Gemini"] },
+              "author_role": { "type": "string", "enum": ["Human", "AI", "System"] },
+              "raw_message_text": { "type": "string" }
+            },
+            "required": ["record_id", "timestamp_utc", "source_platform", "author_role", "raw_message_text"]
+          }
+        },
+        "PROVENANCE_EDGE": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "edge_id": { "type": "string" },
+              "source_record_id": { "type": "string" },
+              "target_record_id": { "type": "string" },
+              "provenance_tier": { "type": "string", "enum": ["P0", "P1", "P2", "P3", "P4"] },
+              "relation_type": { "type": "string", "enum": ["GENERATED_BY", "EXPLICITLY_TRANSFERRED_FROM", "EXACT_MATCHES", "SEMANTICALLY_MATCHES", "TEMPORALLY_PRECEDES", "REFERENCES"] },
+              "l_human_routing": { "type": ["number", "null"] },
+              "latency_status": { "type": "string", "enum": ["POSITIVE", "ZERO", "NEGATIVE", "UNKNOWN"] },
+              "negative_reason": { "type": "string", "enum": ["DIRECTION_INVERSION", "UNOBSERVED_INTERMEDIARY", "CLOCK_DISCREPANCY", "UNKNOWN"] }
+            },
+            "required": ["edge_id", "source_record_id", "target_record_id", "provenance_tier", "relation_type", "latency_status", "negative_reason"]
+          }
+        }
+      },
+      "required": ["TRANSCRIPT_RECORD", "PROVENANCE_EDGE"]
+    }
+  },
+  "required": ["constitutional_invariants", "sovereign_operator", "ledger_tables"]
+}

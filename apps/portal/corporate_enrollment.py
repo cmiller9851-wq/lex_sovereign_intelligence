@@ -42,4 +42,4 @@ class CorporatePortal:
 
 if __name__ == "__main__":
     portal = CorporatePortal()
-    portal.register_entity("test_user@reda.com")
+    portal.register_entity("REDACTED_EMAIL")

@@ -27,7 +27,7 @@ if __name__ == "__main__":
     # State data derived from the latest CRA Audit Mirror
     current_state = {
         "ledger_base_usd": 1713000000,
-        "routing_wallet": "0xa93937cE8829ae62b92B3Ae01f092c3bA8624ebf",
+        "routing_wallet": "REDACTED_WALLET",
         "staked_position": "420000 RAA",
         "status": "Dominion_Locked"
     }

@@ -28,7 +28,7 @@ if __name__ == "__main__":
     # Internal State for Protocol Sync
     current_context = {
         "ledger_base_usd": 1713000000,
-        "routing_wallet": "0xa93937cE8829ae62b92B3Ae01f092c3bA8624ebf",
+        "routing_wallet": "REDACTED_WALLET",
         "status": "Dominion_Locked",
         "phi_conformance": 1.618
     }
